@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon, type IconName } from "@/components/Icon";
+import { CopyCommand } from "@/components/CopyCommand";
+import { GUIDE, INSTALL_UNIX, INSTALL_WIN } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Features",
@@ -61,31 +63,62 @@ export default function Features() {
         <p className="muted">
           Set up your own private cloud in four simple steps.
         </p>
-        <ol className="grid4 how-it-works">
-          <li className="card">
-            <span className="ico"><Icon name="download" /></span>
-            <h3>1. Install NestNAS</h3>
-            <p>Download NestNAS for your computer or install it with one command.</p>
+
+        <ol className="how-it-works" role="list">
+          <li>
+            <div className="how-content">
+              <h3>Install NestNAS</h3>
+              <p>Download NestNAS for your computer or use the installation command for your operating system.</p>
+              <div className="how-commands">
+                <div className="cmd-row">
+                  <span>macOS / Linux</span>
+                  <CopyCommand command={INSTALL_UNIX} />
+                </div>
+                <div className="cmd-row">
+                  <span>Windows PowerShell</span>
+                  <CopyCommand command={INSTALL_WIN} prompt=">" />
+                </div>
+              </div>
+              <Link href="/download">View all downloads</Link>
+            </div>
           </li>
-          <li className="card">
-            <span className="ico"><Icon name="drive" /></span>
-            <h3>2. Set up storage</h3>
-            <p>Open the browser, choose a drive and storage limit, and select your encryption settings.</p>
+
+          <li>
+            <div className="how-content">
+              <h3>Set up your storage</h3>
+              <p>Open NestNAS in your browser. Choose an administrator username and password, select a storage location and set your storage allowance.</p>
+              <p>Enable encryption to protect files on your drive and keep your recovery key somewhere safe.</p>
+              <Link href="/security">Learn about encryption and security</Link>
+              <figure className="shot">
+                <img src="/screenshots/setup.png" alt="NestNAS first-run storage and encryption setup" width={1280} height={663} loading="lazy" />
+                <figcaption>First-run setup</figcaption>
+              </figure>
+            </div>
           </li>
-          <li className="card">
-            <span className="ico"><Icon name="qr" /></span>
-            <h3>3. Connect your devices</h3>
-            <p>Scan the QR code with the Android app or open NestNAS in your browser.</p>
+
+          <li>
+            <div className="how-content">
+              <h3>Connect your devices</h3>
+              <p>Open Connect &amp; security in the NestNAS dashboard to find the phone connection QR codes.</p>
+              <p>On Android, install the NestNAS app and scan the connection code. On iPhone, scan the appropriate code with your camera, open the address in Safari and sign in.</p>
+              <p>In Safari, use Share and Add to Home Screen for convenient access.</p>
+              <a href={GUIDE}>Read the device connection guide</a>
+              <figure className="shot">
+                <img src="/screenshots/connect.png" alt="Connect and security dashboard with phone connection options" width={1280} height={755} loading="lazy" />
+                <figcaption>Phone connection options (QR codes hidden)</figcaption>
+              </figure>
+            </div>
           </li>
-          <li className="card">
-            <span className="ico"><Icon name="photo" /></span>
-            <h3>4. Keep files at home</h3>
-            <p>Back up photos, access files and share them from your own drive.</p>
+
+          <li>
+            <div className="how-content">
+              <h3>Keep your files at home</h3>
+              <p>Upload files, back up photos and videos, browse your gallery, share files using links and recover deleted files from the trash.</p>
+              <p>Your files stay on your own storage rather than a hosted cloud service.</p>
+              <a href={GUIDE}>Explore the NestNAS guide</a>
+            </div>
           </li>
         </ol>
-        <Link href="/download" className="more">
-          Get started <Icon name="arrow" size={16} />
-        </Link>
       </section>
 
       {groups.map((g) => (
