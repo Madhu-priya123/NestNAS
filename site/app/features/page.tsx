@@ -71,7 +71,7 @@ export default function Features() {
               <p>Download NestNAS for your computer or use the installation command for your operating system.</p>
               <div className="how-commands">
                 <div className="cmd-row">
-                  <span>macOS / Linux</span>
+                  <span>macOS, Linux, Raspberry Pi</span>
                   <CopyCommand command={INSTALL_UNIX} />
                 </div>
                 <div className="cmd-row">
@@ -90,7 +90,7 @@ export default function Features() {
               <p>Enable encryption to protect files on your drive and keep your recovery key somewhere safe.</p>
               <Link href="/security">Learn about encryption and security</Link>
               <figure className="shot">
-                <img src="/screenshots/setup.png" alt="NestNAS first-run storage and encryption setup" width={1280} height={663} loading="lazy" />
+                <img src="/screenshots/setup.png" alt="NestNAS first-run storage and encryption setup" width={483} height={836} loading="lazy" />
                 <figcaption>First-run setup</figcaption>
               </figure>
             </div>
@@ -99,12 +99,13 @@ export default function Features() {
           <li>
             <div className="how-content">
               <h3>Connect your devices</h3>
-              <p>Open Connect &amp; security in the NestNAS dashboard to find the phone connection QR codes.</p>
-              <p>On Android, install the NestNAS app and scan the connection code. On iPhone, scan the appropriate code with your camera, open the address in Safari and sign in.</p>
+              <p>Connect your phone to the same Wi-Fi network as your NAS. Open Connect &amp; security in the NestNAS dashboard to find the phone connection QR codes.</p>
+              <p>On Android, install the NestNAS app and scan the Android app QR code. The app trusts the NAS certificate automatically.</p>
+              <p>On iPhone, scan the first QR code with your camera to install the certificate in Safari. Enable trust under Settings, General, About, Certificate Trust Settings. Scan the second QR code to open NestNAS and sign in.</p>
               <p>In Safari, use Share and Add to Home Screen for convenient access.</p>
-              <a href={GUIDE}>Read the device connection guide</a>
+              <a href={`${GUIDE}#connect-a-phone`}>Read the device connection guide</a>
               <figure className="shot">
-                <img src="/screenshots/connect.png" alt="Connect and security dashboard with phone connection options" width={1280} height={755} loading="lazy" />
+                <img src="/screenshots/connect.png" alt="Connect and security dashboard with phone connection options" width={1898} height={808} loading="lazy" />
                 <figcaption>Phone connection options (QR codes hidden)</figcaption>
               </figure>
             </div>
@@ -115,7 +116,7 @@ export default function Features() {
               <h3>Keep your files at home</h3>
               <p>Upload files, back up photos and videos, browse your gallery, share files using links and recover deleted files from the trash.</p>
               <p>Your files stay on your own storage rather than a hosted cloud service.</p>
-              <a href={GUIDE}>Explore the NestNAS guide</a>
+              <p><a href={`${GUIDE}#network-drive-webdav`}>Set up a network drive</a> or <a href={`${GUIDE}#share-links`}>learn how to share files</a>.</p>
             </div>
           </li>
         </ol>
